@@ -1,7 +1,8 @@
+import 'package:catalogapp/homepage.dart';
 import 'package:flutter/material.dart';
-
+import 'package:catalogapp/loginpage.dart';
 void main(){
-  runApp(MyApp());
+  runApp(MyApp());  
 }
 
 class MyApp extends StatelessWidget {
@@ -9,14 +10,18 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+   
     return MaterialApp(
-      home:Material(
-        child: Center(
-          child: Container(
-            child: Text("Welcome to catalog app new Project"),
-              ),
-        ),
-      )
+      // home:Homepage(),   if default route set to homepage
+      themeMode:ThemeMode.light,
+      darkTheme: ThemeData(
+        brightness: Brightness.dark
+      ),
+      initialRoute: "/",
+      routes: {
+        "/":(context)=>Loginpage(),
+        "/home":(context)=>Homepage()
+      },
     );
   }
 }
