@@ -12,6 +12,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
    
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       // home:Homepage(),   if default route set to homepage
       themeMode:ThemeMode.light,
       darkTheme: ThemeData(
@@ -19,8 +20,8 @@ class MyApp extends StatelessWidget {
       ),
       initialRoute: "/",
       routes: {
-        "/":(context)=>Loginpage(),
-        "/home":(context)=>Homepage()
+        "/":(context)=>Homepage(),
+        "/home":(context)=>Loginpage()
       },
     );
   }
